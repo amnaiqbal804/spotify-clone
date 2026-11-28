@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>spotify clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<!-- Whole app fills the screen. Only the sidebar and main panel scroll. -->
+
+<body class="bg-black text-white h-screen flex flex-col overflow-hidden">
+
+    <!--header-->
+    <header class="flex items-center w-full gap-2 sm:gap-3 px-2 py-2 shrink-0">
+        <!--spotify icon-->
+        <img src="https://www.vectorlogo.zone/logos/spotify/spotify-icon.svg" alt="spotifylogo" class="w-8 h-8">
+
+        <!--home icon-->
+        <div
+            class="shrink-0 bg-[#242424] rounded-full p-2 sm:p-3 cursor-pointer transition hover:scale-105 hover:bg-[#3a3a3a] active:scale-95">
+            <img src="https://www.svgrepo.com/show/356537/home-button.svg" class="w-5 h-5 sm:w-6 sm:h-6">
+        </div>
+
+        <!--search-->
+        <div
+            class="flex items-center flex-1 min-w-0 max-w-[550px] gap-3 bg-[#242424] rounded-full px-4 py-2 sm:py-3 hover:bg-[#3a3a3a]">
+            <img src="https://www.svgrepo.com/show/356535/search-button.svg" class="w-4 h-6 invert shrink-0">
+            <input type="text" placeholder="What do you want to play?"
+                class="bg-transparent outline-none w-full min-w-0 text-white placeholder-gray-400 text-sm sm:text-base">
+        </div>
+
+        <!--premium support download-->
+        <div class="hidden lg:flex items-center gap-4 ml-auto pr-2 shrink-0 font-bold text-[#b3b3b3]">
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Premium</a>
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Support</a>
+            <a href="#"
+                class="transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Download</a>
+        </div>
+        <div class="hidden lg:block w-px h-6 bg-white shrink-0"></div>
+
+        <!--install  sign up  log in-->
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto lg:ml-0 shrink-0">
+            <a href="#"
+                class="hidden lg:flex items-center gap-2 font-semibold text-sm text-[#b3b3b3] transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">
+                <img src="https://www.svgrepo.com/svg/76295/download-speed" class="w-5 h-5 invert opacity-70">Install
+                App</a>
+            <a href="#"
+                class="hidden sm:block font-bold text-sm text-[#b3b3b3] transition hover:text-white hover:scale-105 active:scale-95 active:text-gray-400">Sign
+                up</a>
+            <a href="#"
+                class="bg-white text-black font-bold text-sm rounded-full px-4 sm:px-8 py-2 sm:py-3 whitespace-nowrap transition hover:scale-105 hover:bg-[#f0f0f0] active:scale-95 active:bg-[#b3b3b3]">Log
+                in</a>
+        </div>
+    </header>
+
+    <!--BODY ROW: sidebar on the left, main content on the right-->
+    <div class="flex flex-1 min-h-0 gap-2 px-2 pb-2">
+
+        <!--sidebar (hidden on phones)-->
+        <aside
+            class="hidden md:flex flex-col w-[300px] lg:w-[360px] xl:w-[400px] shrink-0 bg-[#121212] rounded-lg p-4 overflow-hidden [&::-webkit-scrollbar]:hidden">
+            <!--Library-->
+            <div class="flex items-center justify-between">
+                <h2 class="font-bold text-[#b3b3b3] hover:text-white cursor-pointer">Your Library</h2>
+                <button
+                    class="flex items-center gap-1 bg-[#1f1f1f] hover:bg-[#2a2a2a] rounded-full px-3 py-1 font-bold text-sm transition active:scale-95">
+                    <span class="text-xl leading-none">+</span> Create
+                </button>
+            </div>
+
+            <!--first box-->
+            <div class="bg-[#1f1f1f] rounded-lg p-4 mt-6">
+                <p class="font-bold">Create your first playlist</p>
+                <p class="text-sm mt-1">It's easy, we'll help you</p>
+                <button
+                    class="bg-white text-black font-bold text-sm rounded-full px-4 py-2 mt-4 transition hover:scale-105 active:scale-95 active:bg-[#b3b3b3]">
+                    Create playlist</button>
+            </div>
+
+            <!--second box-->
+            <div class="bg-[#1f1f1f] rounded-lg p-4 mt-6">
+                <p class="font-bold">Let's find some podcasts to follow</p>
+                <p class="text-sm mt-1">We'll keep you updated on new episodes</p>
+                <button
+                    class="bg-white text-black font-bold text-sm rounded-full px-4 py-2 mt-4 transition hover:scale-105 active:scale-95 active:bg-[#b3b3b3]">
+                    Browse podcasts</button>
+            </div>
+
+            <!--footer (below library)-->
+            <div class="mt-14">
+                <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#b3b3b3]">
+                    <a href="#" class="hover:underline">Legal</a>
+                    <a href="#" class="hover:underline">Safety &amp; Privacy Center</a>
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <a href="#" class="hover:underline">Cookies</a>
+                    <a href="#" class="hover:underline">About Ads</a>
+                    <a href="#" class="hover:underline">Accessibility</a>
+                </div>
+                <button
+                    class="flex items-center gap-2 border border-gray-500 hover:border-white rounded-full px-3 py-1 mt-6 text-sm font-bold transition hover:scale-105 active:scale-95">
+                    <span>🌐︎</span> English
+                </button>
+            </div>
+        </aside>
+
+        <!--main content (scrolls on its own, sits beside the sidebar)-->
+        <main class="flex-1 min-w-0 bg-[#121212] rounded-lg p-4 sm:p-6 overflow-y-auto [&::-webkit-scrollbar]:hidden">
+
+            <!--TRENDING SONGS-->
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Trending songs</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="data:image/jpeg;base64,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"
+                        alt="good4u" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">good 4u</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Olivia Rodrigo</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_Zid_YM5cXeSnfCKfbxqhtT1yF8gQVGpI42xkCFqO_g&s=10"
+                        alt="birdsof" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">Birds of a Feather</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Billie Eilish</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkfOBht8KeSQapsMZYL4oKP7RON7i3sbSO6yAuhwlEcg&s=10"
+                        alt="grenade" class="w-full aspect-square rounded-md></div>
+<p class=" font-bold mt-3 truncate">Grenade</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Bruno Mars</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-qtD9218muJ-G15WcPvORZoXPzx7sv9BCBr2jCw6w_Q&s=10"
+                        alt="bloodstream" class="w-full aspect-square rounded-md></div>
+                    <p class=" font-bold mt-3 truncate">Blood Stream</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Alyssa Grace</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrnQr88Ey3pjX6dSR8wxufxOmAQFIwfHKFKkxUYqbv8Q&s=10"
+                        alt="runaway" class="w-full aspect-square rounded-md></div>
+ <p class=" font-bold mt-3 truncate">Runaway</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">AURORA</p>
+                </div>
+            </div>
+            <!--POPULAR ARTISTS-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular artists</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS81nAMpswK-X9Iq5HyrsIm5YfOs2nPUKmb8uFDM9y7Ag&s=10"
+                        alt="bruno" class="w-full aspect-square rounded-full objecr-cover></div>
+                    <p class=" font-bold mt-3 truncate">Bruno Mars</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFaGtV3p6kHu-yLEkgDPjOtfWsV1ok3Ho17fjnbOZPrA&s=10"
+                        alt="zayn" class="w-full aspect-square rounded-full objecr-cover></div>
+
+                    <p class=" font-bold mt-3 truncate">Zayn Malik</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmB2TfpPribFnwIKEQMpVtS6aROA1RUMjA1dfnJUcnUQ&s"
+                        alt="alyssa" class="w-full aspect-square rounded-full objecr-cover></div>
+     <p class=" font-bold mt-3 truncate">Alyssa Grace</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6WTu8CONWl0x2mgNtSDMIsgtwJ1XvQA2grWk0Bv7arQ&s=10"
+                        alt="faouzia" class="w-full aspect-square rounded-full objecr-cover></div>
+
+                    <p class=" font-bold mt-3 truncate">Faouzia</p>
+                    <p class="text-sm text-[#b3b3b3]">Artist</p>
+                </div>
+            </div>
+
+            <!--POPULAR ALBUMS AND SINGLES-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular albums and singles</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap ml-2">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjEahoUTNINapO-0M6V6L944Wvae6GbrH0OMUoDV1WiQ&s=10"
+                        alt="mara" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">On My Own</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Mara Manteau</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQot2kjcOVvM6muvVk-VWdMTjdxguyYRnhk8DcAG_oMsw&s=10"
+                        alt="good" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">good 4u</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Olivia radrigo</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeIqLuZraA25iwLnQm0ljDPWnS4sFXAGF4CtdOZP7ZQA&s=10"
+                        alt="faouzia" class="w-full aspect-sqaure rounded-md object-cover">
+                    <p class="font-bold mt-3 truncate">Ethereal</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Faouzia</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF1DHGiJsb_tMHbn6P5SgsPF56w453iWZJbFjE3qa5mQ&s=10"
+                        alt="ariana" class="w-full aspect-sqaure rounded-md object-cover" <p
+                        class="font-bold mt-3 truncate">we can't be friends</p>
+                    <p class="text-sm text-[#b3b3b3] line-clamp-2">Ariana Grande</p>
+                </div>
+            </div>
+
+            <!--POPULAR RADIO-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Popular radio</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <!--radio1-->
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy_YwjInrejv5mckUnY285YfaQ1vQUXPg0eMSo8XWXvQ&s"
+                        alt="radio1" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio2-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRybfwAtT1ROlwMxfnJbByQ0CbGN_egj8s5AWA_CXyw1w&s"
+                        alt="radio2" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio3-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREaaW-MqT9zF6JgsrwTjWT9ZhKZm3gHEhuCFgh6xjeAA&s"
+                        alt="radio3" class="w-full aspect-square rounded-md object-cover">
+                </div>
+                <!--radio4-->
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <img src="data:image/jpeg;base64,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"
+                        alt="radio4" class="w-full aspect-square rounded-md object-cover">
+
+                </div>
+            </div>
+
+            <!--FEATURED CHARTS-->
+            <div class="flex items-center justify-between mt-8 mb-2">
+                <h2 class="text-xl sm:text-2xl font-bold hover:underline cursor-pointer">Featured Charts</h2>
+                <a href="#" class="text-sm font-bold text-[#b3b3b3] hover:underline whitespace-nowrap">Show all</a>
+            </div>
+            <div class="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div class="w-full aspect-square rounded-md bg-purple-500 p-3 flex flex-col justify-between">
+                        <p class="text-xl sm:text-2xl font-black leading-tight">Top Songs Global</p>
+                        <p class="text-xs font-bold text-right">Weekly Music Charts</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your weekly update of the most played tracks
+                        globally.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div class="w-full aspect-square rounded-md bg-blue-800 p-3 flex flex-col justify-between">
+                        <p class="text-xl sm:text-2xl font-black leading-tight">Top Songs Pakistan</p>
+                        <p class="text-xs font-bold text-right">Weekly Music Charts</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your weekly update of the most played tracks
+                        in Pakistan.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-md bg-gradient-to-b from-teal-600 to-blue-900 flex flex-col items-center justify-center">
+                        <p class="text-2xl font-black">Top 50</p>
+                        <p class="text-[10px] font-bold tracking-widest mt-3">GLOBAL</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your daily update of the most played tracks
+                        right now.</p>
+                </div>
+                <div
+                    class="shrink-0 w-36 sm:w-44 p-3 rounded-lg transition hover:bg-[#1f1f1f] active:bg-[#2a2a2a] cursor-pointer">
+                    <div
+                        class="w-full aspect-square rounded-md bg-yellow-500 flex flex-col items-center justify-center">
+                        <p class="text-2xl font-black">Top 50</p>
+                        <p class="text-[10px] font-bold tracking-widest mt-3">PAKISTAN</p>
+                    </div>
+                    <p class="text-sm text-[#b3b3b3] mt-3 line-clamp-2">Your daily update of the most played tracks
+                        in Pakistan.</p>
+                </div>
+            </div>
+
+            <!--FOOTER-->
+            <footer class="mt-12 pt-8 border-t border-[#2a2a2a]">
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-8">
+
+                    <div>
+                        <h3 class="font-bold mb-3">Company</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">About</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Jobs</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For the Record</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Communities</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">For Artists</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For Creators</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">For Authors</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Developers</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Advertising</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Investors</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Vendors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Useful links</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">Support</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Free Mobile App</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Popular by Country</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Top Song Lyrics</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Import your music</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold mb-3">Spotify Plans</h3>
+                        <ul class="space-y-3 text-[#b3b3b3]">
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Duo</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Family</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Premium Student</a></li>
+                            <li><a href="#" class="hover:text-white hover:underline">Spotify Free</a></li>
+                        </ul>
+                    </div>
+
+                    <!--social icons-->
+                    <div class="flex gap-3 items-start xl:justify-end">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center text-xs font-bold transition hover:bg-[#2a2a2a] hover:scale-105 active:scale-95">IG</a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-[#1f1f1f] flex items-center justify-center font-bold transition hover:bg-[#2a2a2a] hover:scale-105 active:scale-95">X</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
